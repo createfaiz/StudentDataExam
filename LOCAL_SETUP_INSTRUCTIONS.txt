@@ -1,0 +1,180 @@
+========================================
+STUDENT MANAGEMENT SYSTEM
+LOCAL SETUP INSTRUCTIONS
+========================================
+
+PREREQUISITES:
+1. Python 3.8 or higher installed
+2. PostgreSQL installed and running
+3. PostgreSQL master password set to 'root'
+4. PostgreSQL port 5432 accessible
+
+WINDOWS SETUP:
+==============
+
+1. QUICK SETUP (Recommended):
+   - Double-click: setup_windows.bat
+   - Follow the prompts
+   - When complete, run: start_local.bat
+
+2. MANUAL SETUP:
+   - Open Command Prompt as Administrator
+   - Navigate to project folder
+   - Run: setup_windows.bat
+   - Copy environment: copy .env.local .env
+   - Start application: start_local.bat
+
+LINUX/MAC SETUP:
+================
+
+1. QUICK SETUP (Recommended):
+   - Open Terminal
+   - Navigate to project folder
+   - Run: python3 setup_local.py
+   - Copy environment: cp .env.local .env
+   - Start application: ./start_local.sh
+
+2. MANUAL SETUP:
+   - Create virtual environment: python3 -m venv venv
+   - Activate: source venv/bin/activate (Linux/Mac)
+   - Install packages: pip install -r requirements.txt
+   - Setup database (see DATABASE SETUP below)
+
+DATABASE SETUP:
+===============
+
+PostgreSQL Configuration:
+- Host: localhost
+- Port: 5432
+- Username: postgres
+- Password: root
+- Database: student_management (will be created automatically)
+
+Manual Database Creation (if needed):
+1. Open pgAdmin or psql
+2. Connect as 'postgres' user with password 'root'
+3. Create database: CREATE DATABASE student_management;
+
+RUNNING THE APPLICATION:
+========================
+
+Windows:
+- Run: start_local.bat
+- Open browser: http://localhost:5000
+
+Linux/Mac:
+- Run: ./start_local.sh
+- Open browser: http://localhost:5000
+
+FIRST TIME LOGIN:
+=================
+
+The application will create a default admin user on first run:
+- Username: admin
+- Password: admin123
+
+IMPORTANT: Change this password immediately after first login!
+
+TESTING THE APPLICATION:
+========================
+
+1. LOGIN:
+   - Go to: http://localhost:5000
+   - Login with admin/admin123
+
+2. ADD STUDENT:
+   - Click "Add Student"
+   - Fill all required fields including new fields:
+     * Class: Select from SSLC, 1st PUC, 2nd PUC, Graduation
+     * Payment Status: Fully Paid, Partially Paid, Not Paid
+     * Amount: Enter payment amount
+     * Failed Subjects: Select count (0-6) and enter subject details
+   - Submit form
+
+3. SEARCH STUDENTS:
+   - Click "Search Students"
+   - Use filters for class, payment status, failed subjects
+   - Test table column customization (gear icon)
+
+4. EXCEL IMPORT/EXPORT:
+   - Download template from search results
+   - Fill with sample data
+   - Test import functionality
+   - Export search results to Excel
+
+DATABASE ACCESS:
+================
+
+Using pgAdmin:
+1. Open pgAdmin 4
+2. Connect to PostgreSQL server (localhost:5432)
+3. Username: postgres, Password: root
+4. Navigate to: Databases > student_management > Schemas > public > Tables
+
+Using psql command line:
+1. psql -h localhost -p 5432 -U postgres -d student_management
+2. Password: root
+3. List tables: \dt
+4. View data: SELECT * FROM students;
+
+TROUBLESHOOTING:
+================
+
+1. "Python not found":
+   - Install Python 3.8+ from python.org
+   - Add Python to system PATH
+
+2. "PostgreSQL connection failed":
+   - Check if PostgreSQL service is running
+   - Verify port 5432 is not blocked
+   - Confirm password is 'root'
+
+3. "Permission denied" (Linux/Mac):
+   - Make scripts executable: chmod +x *.sh
+   - Run with proper permissions
+
+4. "Database does not exist":
+   - Run setup script again
+   - Manually create database in pgAdmin
+
+5. "Port 5000 already in use":
+   - Stop other applications using port 5000
+   - Or modify port in main.py
+
+DEVELOPMENT NOTES:
+==================
+
+- Local data is stored in PostgreSQL database 'student_management'
+- Environment variables are in .env file
+- Virtual environment keeps dependencies isolated
+- Debug mode is enabled for development
+
+FILE STRUCTURE:
+===============
+
+Key files for local setup:
+- setup_windows.bat       (Windows automated setup)
+- setup_local.py          (Cross-platform setup script)
+- start_local.bat         (Windows start script)
+- start_local.sh          (Linux/Mac start script)
+- .env.local              (Environment template)
+- LOCAL_SETUP_INSTRUCTIONS.txt (This file)
+
+Application files:
+- main.py                 (Entry point)
+- app.py                  (Flask application)
+- routes.py               (URL routes)
+- models.py               (Database models)
+- auth.py                 (Authentication)
+- templates/              (HTML templates)
+
+SUPPORT:
+========
+
+For issues:
+1. Check PostgreSQL service status
+2. Verify Python installation
+3. Review error messages in console
+4. Check database connection in pgAdmin
+
+Happy coding! 🚀
